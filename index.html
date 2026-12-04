@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRISM — JEE Physics PYQ Deconstructor</title>
+
+  <!-- KaTeX for Physics & Math Equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =========================================================================
+       APPLE HUMAN INTERFACE GUIDELINES (HIG) DESIGN TOKENS
+       ========================================================================= */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      /* Apple Light Appearance */
+      --bg-canvas: #f5f5f7;
+      --bg-sidebar: rgba(255, 255, 255, 0.78);
+      --bg-navbar: rgba(251, 251, 253, 0.84);
+      --bg-card: #ffffff;
+      --bg-subtle: #f2f2f7;
+      --bg-input: #f2f2f7;
+      --bg-segment: rgba(118, 118, 128, 0.12);
+      --bg-segment-active: #ffffff;
+
+      --text-primary: #1d1d1f;
+      --text-secondary: #424245;
+      --text-tertiary: #6e6e73;
+
+      --border-hairline: rgba(0, 0, 0, 0.08);
+      --border-card: rgba(0, 0, 0, 0.06);
+
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.03), 0 6px 18px rgba(0, 0, 0, 0.035);
+      --shadow-segment: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.08);
+
+      /* Apple System Semantic Accents */
+      --sys-blue: #007aff;
+      --sys-indigo: #5856d6;
+      --sys-teal: #008299;
+      --sys-orange: #c96a00;
+      --sys-green: #248a3d;
+      --sys-red: #d70015;
+      --sys-purple: #8944ab;
+    }
+
+    html.dark {
+      /* Apple Dark Appearance */
+      --bg-canvas: #000000;
+      --bg-sidebar: rgba(28, 28, 30, 0.82);
+      --bg-navbar: rgba(22, 22, 24, 0.84);
+      --bg-card: #1c1c1e;
+      --bg-subtle: #2c2c2e;
+      --bg-input: #2c2c2e;
+      --bg-segment: rgba(118, 118, 128, 0.24);
+      --bg-segment-active: #3a3a3c;
+
+      --text-primary: #f5f5f7;
+      --text-secondary: #d1d1d6;
+      --text-tertiary: #98989d;
+
+      --border-hairline: rgba(255, 255, 255, 0.1);
+      --border-card: rgba(255, 255, 255, 0.08);
+
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --shadow-segment: 0 1px 4px rgba(0, 0, 0, 0.45);
+
+      --sys-blue: #0a84ff;
+      --sys-indigo: #5e5ce6;
+      --sys-teal: #40cbe0;
+      --sys-orange: #ff9f0a;
+      --sys-green: #30d158;
+      --sys-red: #ff453a;
+      --sys-purple: #bf5af2;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(128, 128, 135, 0.28); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(128, 128, 135, 0.45); }
+
+    .apple-navbar {
+      background: var(--bg-navbar);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .apple-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .apple-inset {
+      background: var(--bg-subtle);
+      border-radius: 12px;
+    }
+
+    .apple-segmented {
+      background: var(--bg-segment);
+      border-radius: 9px;
+      padding: 2px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .apple-segmented button {
+      border-radius: 7px;
+      padding: 4px 11px;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text-secondary);
+      transition: all 0.16s ease;
+    }
+    .apple-segmented button.is-active {
+      background: var(--bg-segment-active);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: var(--shadow-segment);
+    }
+
+    .apple-field {
+      background: var(--bg-input);
+      border: 1px solid transparent;
+      border-radius: 11px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .apple-field::placeholder {
+      color: var(--text-tertiary);
+    }
+    .apple-field:focus {
+      outline: none;
+      background: var(--bg-card);
+      border-color: var(--sys-blue);
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.16);
+    }
+
+    .apple-btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+    .apple-btn-secondary:hover { opacity: 0.82; }
+    .apple-btn-secondary:active { transform: scale(0.98); }
+
+    .apple-btn-primary {
+      background: var(--sys-blue);
+      color: #ffffff;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+    .apple-btn-primary:hover { opacity: 0.9; }
+    .apple-btn-primary:active { transform: scale(0.985); }
+    .apple-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Apple HIG Optical Type Scale */
+    .hig-hero-title {
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.26;
+      color: var(--text-primary);
+    }
+    .hig-stage-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.008em;
+      line-height: 1.3;
+    }
+    .hig-body {
+      font-size: 15.5px;
+      font-weight: 400;
+      letter-spacing: -0.011em;
+      line-height: 1.62;
+      color: var(--text-primary);
+    }
+    .hig-subhead {
+      font-size: 13.5px;
+      font-weight: 400;
+      letter-spacing: -0.008em;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+    .hig-footnote {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0em;
+      line-height: 1.4;
+      color: var(--text-tertiary);
+    }
+
+    @keyframes gentleCursePulse {
+      0%, 100% { box-shadow: 0 0 0 1.5px var(--sys-red), 0 8px 24px rgba(215, 0, 21, 0.12); }
+      50%      { box-shadow: 0 0 0 2.5px var(--sys-red), 0 10px 28px rgba(215, 0, 21, 0.22); }
+    }
+    .stage-cursed {
+      border-color: var(--sys-red) !important;
+      animation: gentleCursePulse 2.6s ease-in-out infinite;
+    }
+
+    .katex { font-size: 1.05em; }
+    .katex-display {
+      margin: 0.7em 0;
+      padding: 0.45em 0.75em;
+      background: var(--bg-subtle);
+      border-radius: 10px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    /* Classroom Projector Mode */
+    body.projector-mode #top-bar,
+    body.projector-mode #left-input-pane,
+    body.projector-mode #history-drawer,
+    body.projector-mode .edit-trigger-btn {
+      display: none !important;
+    }
+    body.projector-mode #main-workspace {
+      padding: 24px !important;
+      display: block !important;
+      overflow-y: auto !important;
+    }
+    body.projector-mode #right-spine-pane {
+      max-width: 880px;
+      margin: 0 auto;
+      width: 100%;
+      overflow: visible !important;
+    }
+    body.projector-mode .apple-card {
+      padding: 24px 28px !important;
+    }
+    body.projector-mode .hig-hero-title {
+      font-size: 28px !important;
+    }
+    body.projector-mode .hig-body {
+      font-size: 18px !important;
+      line-height: 1.68 !important;
+    }
+    body.projector-mode .katex {
+      font-size: 1.18em !important;
+    }
+  </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+
+  <!-- Projector Mode Floating Exit Pill -->
+  <div id="projector-exit-pill" class="hidden fixed top-4 right-5 z-50 items-center gap-2.5 rounded-full apple-navbar border border-black/10 dark:border-white/15 px-4 py-1.5 text-[13px] shadow-lg">
+    <span class="w-2 h-2 rounded-full" style="background: var(--sys-blue);"></span>
+    <span class="font-medium">Projector View</span>
+    <button onclick="toggleProjectorMode(false)" class="ml-1 px-2.5 py-0.5 rounded-full apple-btn-secondary text-[12px]">Done</button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP FROSTED NAVIGATION BAR                                            -->
+  <!-- ===================================================================== -->
+  <header id="top-bar" class="apple-navbar min-h-[52px] lg:h-[52px] shrink-0 px-3 sm:px-6 py-2 lg:py-0 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-3 gap-y-2 z-30">
+    
+    <!-- Left: PRISM Brand -->
+    <div class="flex items-center gap-4 shrink-0">
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="w-6 h-6 rounded-[7px] flex items-center justify-center text-white text-xs font-bold shadow-xs" style="background: linear-gradient(135deg, #007aff, #5856d6, #af52de);">
+          ▲
+        </div>
+        <span class="text-[15.5px] font-semibold tracking-[-0.02em]">PRISM</span>
+        <span class="hidden xl:inline text-[13px]" style="color: var(--text-tertiary);">PYQ Deconstructor</span>
+      </div>
+
+      <!-- Segmented Track Switcher (Desktop inline) -->
+      <div class="apple-segmented hidden lg:inline-flex shrink-0" role="tablist" aria-label="Exam Track">
+        <button onclick="setActiveTrack('CBSE')" data-track="CBSE">CBSE</button>
+        <button onclick="setActiveTrack('JM')" data-track="JM">Main</button>
+        <button onclick="setActiveTrack('JA')" data-track="JA" class="is-active">Adv</button>
+        <button onclick="setActiveTrack('LAB')" data-track="LAB">Lab</button>
+      </div>
+    </div>
+
+    <!-- Right: AI Key Status, Open Curses, Library, Present, Handout & Theme -->
+    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+      <button
+        id="ai-key-btn"
+        onclick="openApiKeyModal()"
+        title="Configure Gemini API Key for Live AI Deconstruction"
+        class="apple-btn-secondary h-8 px-2 sm:px-2.5 flex items-center gap-1.5 whitespace-nowrap shrink-0"
+      >
+        <span id="ai-key-dot" class="w-2 h-2 rounded-full shrink-0" style="background: var(--sys-orange);"></span>
+        <span class="hidden sm:inline">AI Key</span>
+      </button>
+
+      <button
+        id="curses-pill-btn"
+        onclick="jumpToActiveCurse()"
+        title="Unresolved Concept-Gap Curses"
+        class="h-8 px-2 sm:px-3 rounded-[9px] text-[12.5px] font-medium flex items-center gap-1 transition-all border whitespace-nowrap shrink-0"
+      >
+        <span class="hidden sm:inline">Open</span>
+        <span>Curses</span>
+        <span id="curses-count" class="font-semibold">0</span>
+      </button>
+
+      <button
+        onclick="toggleHistoryDrawer()"
+        class="apple-btn-secondary h-8 px-2 sm:px-3 flex items-center gap-1.5 whitespace-nowrap shrink-0"
+      >
+        <span>Library</span>
+        <span id="saved-count" class="px-1.5 py-0.2 rounded-full text-[11px] font-semibold" style="background: var(--bg-segment); color: var(--text-secondary);">0</span>
+      </button>
+
+      <button
+        onclick="toggleProjectorMode()"
+        title="Classroom Projector Mode (Shortcut: P)"
+        class="apple-btn-secondary h-8 px-3 hidden lg:flex items-center gap-1.5 whitespace-nowrap shrink-0"
+      >
+        <span>Present</span>
+      </button>
+
+      <button
+        onclick="exportA4Handout()"
+        title="Print or Save A4 Student Handout"
+        class="apple-btn-secondary h-8 px-2 sm:px-3 flex items-center gap-1 whitespace-nowrap shrink-0"
+        style="color: var(--sys-blue);"
+      >
+        <span class="hidden sm:inline">Handout</span>
+        <span class="sm:hidden">PDF</span>
+        <span>↗</span>
+      </button>
+
+      <button
+        onclick="exportMarkdown()"
+        title="Download Markdown File"
+        class="apple-btn-secondary h-8 px-2.5 hidden md:inline-flex items-center whitespace-nowrap shrink-0"
+      >
+        .md
+      </button>
+
+      <button
+        id="theme-toggle-btn"
+        onclick="toggleAppearance()"
+        title="Switch Light / Dark Appearance"
+        class="apple-btn-secondary w-8 h-8 flex items-center justify-center text-[14px] shrink-0"
+        aria-label="Toggle Light or Dark Mode"
+      >
+        🌙
+      </button>
+    </div>
+
+    <!-- Segmented Track Switcher (Mobile / Tablet second row) -->
+    <div class="w-full lg:hidden flex justify-center">
+      <div class="apple-segmented w-full sm:w-auto grid grid-cols-4 sm:inline-flex" role="tablist" aria-label="Exam Track">
+        <button onclick="setActiveTrack('CBSE')" data-track="CBSE">CBSE</button>
+        <button onclick="setActiveTrack('JM')" data-track="JM">Main</button>
+        <button onclick="setActiveTrack('JA')" data-track="JA" class="is-active">Adv</button>
+        <button onclick="setActiveTrack('LAB')" data-track="LAB">Lab</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN MASTER-DETAIL WORKSPACE                                          -->
+  <!-- ===================================================================== -->
+  <main id="main-workspace" class="flex-1 min-h-0 max-w-[1380px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 p-4 sm:p-6 overflow-y-auto lg:overflow-hidden">
+
+    <!-- LEFT INSPECTOR SIDEBAR (5 Cols): Input & Wrong-Answer Diagnostic -->
+    <section id="left-input-pane" class="lg:col-span-5 flex flex-col gap-5 lg:overflow-y-auto lg:pr-1 pb-6">
+
+      <!-- Card 1: PYQ / Concept Input -->
+      <div
+        ondragover="event.preventDefault(); this.style.borderColor='var(--sys-blue)'"
+        ondragleave="this.style.borderColor=''"
+        ondrop="handleImageDrop(event); this.style.borderColor=''"
+        class="apple-card p-5 flex flex-col gap-3.5"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-[15px] font-semibold tracking-[-0.015em]">Deconstruct Question or Concept</h2>
+          <label class="apple-btn-secondary px-2.5 py-1 text-[12px] cursor-pointer flex items-center gap-1">
+            <span>Attach Image</span>
+            <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+          </label>
+        </div>
+
+        <textarea
+          id="pyq-input"
+          rows="4"
+          onkeydown="if(event.key==='Enter' && (event.metaKey || event.ctrlKey)){ event.preventDefault(); runDeconstructor(); }"
+          placeholder="Paste a JEE Main/Advanced PYQ, NCERT exercise, or physics topic (or press Ctrl+V to paste a screenshot)..."
+          class="apple-field w-full p-3.5 text-[14.5px] leading-[1.55] resize-y"
+        ></textarea>
+
+        <!-- Attached Screenshot Preview -->
+        <div id="attached-image-box" class="hidden relative rounded-xl overflow-hidden border" style="border-color: var(--border-hairline); background: var(--bg-subtle);">
+          <img id="attached-image-preview" src="" alt="Attached Problem" class="w-full max-h-40 object-contain" />
+          <button onclick="clearAttachedImage()" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-black/70 text-white text-sm flex items-center justify-center hover:bg-black">×</button>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <span class="hig-footnote">Press ⌘/Ctrl + Enter</span>
+          <button
+            id="deconstruct-btn"
+            onclick="runDeconstructor()"
+            class="apple-btn-primary px-4 py-2 flex items-center gap-2 shadow-xs"
+          >
+            <span id="deconstruct-spinner" class="hidden w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+            <span id="deconstruct-btn-label">Deconstruct with AI</span>
+          </button>
+        </div>
+
+        <!-- Sample Presets -->
+        <div class="pt-3.5 border-t" style="border-color: var(--border-hairline);">
+          <div class="hig-footnote mb-2">Sample JEE &amp; Lab Setups</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="loadPreset('hinged_rod')" class="apple-btn-secondary px-2.5 py-1 text-[12px]">Hinged Rod</button>
+            <button onclick="loadPreset('ydse_slab')" class="apple-btn-secondary px-2.5 py-1 text-[12px]">YDSE Slab</button>
+            <button onclick="loadPreset('calorimetry_mix')" class="apple-btn-secondary px-2.5 py-1 text-[12px]">Calorimetry</button>
+            <button onclick="loadPreset('rolling_wedge')" class="apple-btn-secondary px-2.5 py-1 text-[12px]">Rolling on Wedge</button>
+            <button onclick="loadPreset('screw_gauge')" class="apple-btn-secondary px-2.5 py-1 text-[12px]">Screw Gauge</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Wrong-Answer Triage & Curse Loop -->
+      <div class="apple-card p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-[15px] font-semibold tracking-[-0.015em]">Wrong-Answer Triage</h2>
+          <span class="hig-footnote">Error Loop</span>
+        </div>
+
+        <!-- Bucket A: Surface Execution Slips -->
+        <div>
+          <div class="hig-footnote mb-2">1. Surface Slip (Non-Conceptual)</div>
+          <div id="surface-slips-row" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Bucket B: Concept Gap ("Curse") -->
+        <div class="pt-3.5 border-t flex flex-col gap-2.5" style="border-color: var(--border-hairline);">
+          <div class="hig-footnote">2. Concept Gap — Loop back to broken stage</div>
+          <div class="flex items-center gap-2">
+            <select id="curse-stage-select" class="apple-field flex-1 px-3 py-2 text-[13.5px] cursor-pointer">
+              <option value="concept">1. Concept (Core Law)</option>
+              <option value="definition">2. Definition &amp; Frame</option>
+              <option value="formula">3. Governing Formula</option>
+              <option value="validity" selected>4. Validity &amp; Limits</option>
+            </select>
+            <button
+              onclick="toggleCurseOnStage()"
+              id="toggle-curse-btn"
+              class="px-3.5 py-2 rounded-[10px] text-white font-semibold text-[13px] shrink-0 transition-opacity hover:opacity-90"
+              style="background: var(--sys-red);"
+            >
+              Flag Gap
+            </button>
+          </div>
+          <input
+            id="curse-note-input"
+            type="text"
+            oninput="updateCurseNote(this.value)"
+            placeholder="Describe the exact misconception to clear..."
+            class="apple-field w-full px-3 py-2 text-[13.5px]"
+          />
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT READING CANVAS (7 Cols): Calm, High-Legibility 7-Stage Spectrum -->
+    <section id="right-spine-pane" class="lg:col-span-7 flex flex-col gap-4 lg:overflow-y-auto lg:pr-1 pb-12">
+      <div id="spine-container" class="flex flex-col gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- LIBRARY & VAULT STORAGE SLIDE-OVER SHEET                              -->
+  <!-- ===================================================================== -->
+  <aside id="history-drawer" class="fixed top-0 lg:top-[52px] right-0 bottom-0 w-full sm:w-[370px] z-40 apple-navbar border-l shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col" style="border-color: var(--border-hairline);">
+    <div class="px-5 py-3.5 border-b flex items-center justify-between" style="border-color: var(--border-hairline);">
+      <div>
+        <h2 class="text-[15px] font-semibold tracking-[-0.015em]">Saved Library</h2>
+        <div class="hig-footnote" id="storage-usage-label">Stored locally in browser</div>
+      </div>
+      <button onclick="toggleHistoryDrawer()" class="w-7 h-7 rounded-full apple-btn-secondary flex items-center justify-center text-sm">×</button>
+    </div>
+
+    <div id="history-list" class="flex-1 overflow-y-auto p-4 flex flex-col gap-2.5"></div>
+
+    <!-- Portable JSON Vault Backup Bar (For Google Drive / Local Folder Archiving) -->
+    <div class="p-4 border-t flex flex-col gap-2" style="border-color: var(--border-hairline); background: var(--bg-subtle);">
+      <div class="hig-footnote">Backup &amp; Sync (Save `.json` Vault to Google Drive)</div>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="exportVaultJSON()" class="apple-btn-secondary py-2 px-3 text-center font-semibold" style="color: var(--sys-blue);">
+          Export Vault .json
+        </button>
+        <label class="apple-btn-secondary py-2 px-3 text-center font-medium cursor-pointer">
+          Import Vault
+          <input type="file" accept=".json" class="hidden" onchange="importVaultJSON(event)" />
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- GEMINI API KEY CONFIGURATION MODAL                                    -->
+  <!-- ===================================================================== -->
+  <div id="apikey-modal" onclick="if(event.target===this) closeApiKeyModal()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+    <div class="apple-card max-w-md w-full p-6 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="text-[17px] font-bold tracking-[-0.02em]">Connect Gemini AI</h3>
+          <p class="hig-subhead mt-1">Paste your Google Gemini API key to automatically deconstruct JEE PYQs, topics, and problem screenshots into all 7 stages.</p>
+        </div>
+        <button onclick="closeApiKeyModal()" class="w-7 h-7 rounded-full apple-btn-secondary flex items-center justify-center text-sm shrink-0">×</button>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label class="hig-footnote">Gemini API Key (saved only in your browser)</label>
+        <input
+          id="gemini-key-input"
+          type="password"
+          placeholder="AIzaSy..."
+          onkeydown="if(event.key==='Enter'){ event.preventDefault(); saveGeminiApiKey(); }"
+          class="apple-field w-full px-3.5 py-2.5 text-[14px] font-mono"
+        />
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button onclick="createOfflineDraftFromInput()" class="apple-btn-secondary px-3 py-2 text-[12.5px]">
+          Use Manual Template Instead
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="clearGeminiApiKey()" class="apple-btn-secondary px-3 py-2 text-[12.5px]" style="color: var(--sys-red);">Clear</button>
+          <button onclick="saveGeminiApiKey()" class="apple-btn-primary px-4 py-2 text-[13px]">Save Key</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-stack" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * PRISM — JEE PHYSICS PYQ DECONSTRUCTOR & CURSE-BREAKER STUDIO
+     * =========================================================================
+     */
+
+    const STORAGE_KEY = 'prism_pyq_deconstructor_v1';
+    const LEGACY_STORAGE_KEY = 'quantum_pyq_deconstructor_v1';
+    const API_KEY_STORAGE = 'prism_gemini_api_key';
+    const THEME_STORAGE_KEY = 'quantum_apple_theme';
+
+    const SURFACE_SLIP_OPTIONS = ['Units Twist', 'Approx Error', 'Misread Q', 'Calc Slip'];
+    const VALIDITY_CONTRACT_CHIPS = [
+      'Constant X',
+      'Small Angle (θ≪1)',
+      'Inertial Frame',
+      '0 / ∞ Limit',
+      'Inequality (≤)',
+      'Sign Convention',
+      'Zero Error / LC'
+    ];
+
+    const PRESET_BREAKDOWNS = {
+      hinged_rod: {
+        id: 'preset-hinged-rod',
+        track: 'JA',
+        topicTitle: 'Hinged Uniform Rod Released from Horizontal Position',
+        questionText: 'A uniform rod of mass M and length L is hinged at one end O in a vertical plane and released from rest from a horizontal position. Find its initial angular acceleration α and the hinge reaction immediately after release.',
+        imageDataUrl: null,
+        sourceRef: 'H.C. Verma Vol. 1 Ch. 10 • JEE Advanced Rotational Mechanics',
+        concept: 'External gravitational torque about a fixed hinge produces instantaneous angular acceleration while the center of mass accelerates downward with $a_{\\text{cm}} = \\alpha (L/2) \\neq g$.',
+        definition: 'Torque $\\vec{\\tau}_O = \\vec{r}_{O \\to \\text{cm}} \\times M\\vec{g}$ and Moment of Inertia $I_O = \\frac{1}{3}ML^2$ must both be evaluated about the **exact same reference point** $O$.',
+        formula: '$$\\tau_O = I_O \\alpha \\implies Mg\\frac{L}{2} = \\frac{ML^2}{3}\\alpha \\implies \\alpha = \\frac{3g}{2L}$$\n$$Mg - R_{Oy} = M a_{\\text{cm}} = M\\left(\\alpha\\frac{L}{2}\\right) \\implies R_{Oy} = \\frac{Mg}{4}$$',
+        validity: '**Holds iff:** Point $O$ is fixed in an inertial frame (or is the CM). **Breaks when:** Applying $\\tau_{\\text{cm}} = I_{\\text{cm}}\\alpha$ while forgetting that the unknown hinge reaction $\\vec{R}_O$ exerts a non-zero torque $R_{Oy}(L/2)$ about the CM.',
+        clauses: ['Inertial Frame', 'Sign Convention'],
+        solution: '**Method 1 (Fixed Hinge Axis $O$):** Since $\\vec{R}_O$ passes directly through $O$, $\\tau_{R_O} = 0$. Only gravity produces torque $\\tau_O = Mg(L/2)$, immediately giving $\\alpha = \\frac{3g}{2L}$.\n**Method 2 (CM Frame Cross-Check):** About CM, $\\tau_{\\text{cm}} = R_{Oy}(L/2) = \\frac{ML^2}{12}\\alpha$, and vertical translation gives $Mg - R_{Oy} = M\\alpha(L/2)$. Solving simultaneously confirms $R_{Oy} = \\frac{Mg}{4}$.',
+        traps: '**Trap 1:** Writing $\\tau_{\\text{cm}} = 0 \\implies \\alpha = 0$ (forgetting hinge reaction torque about CM).\n**Trap 2:** Assuming $R_{Oy} = Mg$ immediately after release ($a_{\\text{cm}} = \\frac{3g}{4} \\neq 0$).\n**Doppelganger Twin:** If the hinge pin is suddenly pulled out while horizontal, $R_{Oy} \\to 0$, $\\alpha \\to 0$, and $a_{\\text{cm}} \\to g$ (pure free-fall translation).',
+        axiom: 'Always take rotational torque about the fixed hinge so unknown constraint reactions drop out with zero lever arm.',
+        slips: ['Misread Q'],
+        cursedStage: 'validity',
+        curseNote: 'Students apply τ = Iα about CM without drawing the hinge force R_Oy in the FBD.',
+        strokes: []
+      },
+      ydse_slab: {
+        id: 'preset-ydse-slab',
+        track: 'JA',
+        topicTitle: 'YDSE Fringe Shift with Dielectric Slab & Large-Angle Limit',
+        questionText: 'In a Young’s double-slit experiment (wavelength λ, slit separation d, screen distance D), a thin transparent mica sheet of thickness t and refractive index μ is placed in front of slit S₁. Find the shift of the central maxima and examine when fringe width ceases to be constant.',
+        imageDataUrl: null,
+        sourceRef: 'Ajoy Ghatak Optics • Physics Galaxy • JEE Main & Adv PYQ',
+        concept: 'Wave superposition depends on **optical path difference** $\\Delta x_{\\text{opt}} = \\int n(s)\\,ds$, not mere geometric path length.',
+        definition: 'Geometric path from $S_1$ is $r_1$; replacing thickness $t$ of air ($n=1$) with slab ($n=\\mu$) adds extra optical path $(\\mu - 1)t$ to the upper beam.',
+        formula: '$$\\Delta x_{\\text{opt}} = (r_2 - r_1) - (\\mu - 1)t = d\\sin\\theta - (\\mu - 1)t$$\n$$\\Delta y_{\\text{central}} = \\frac{(\\mu - 1)t D}{d}, \\qquad \\beta = \\frac{\\lambda D}{d}$$',
+        validity: '**Holds iff:** $D \\gg d$, $d \\gg \\lambda$, and paraxial screen angles $\\sin\\theta \\approx \\tan\\theta = y/D$ ($y \\ll D$). **Breaks when:** $y \\sim D$, where $\\sin\\theta \\neq \\tan\\theta$ and fringe spacing stretches as $\\beta(\\theta) = \\frac{\\lambda D}{d\\cos^3\\theta}$.',
+        clauses: ['Small Angle (θ≪1)', '0 / ∞ Limit', 'Sign Convention'],
+        solution: '1. At the new central maximum ($\\Delta x_{\\text{opt}} = 0$), $d\\sin\\theta_0 = (\\mu - 1)t$.\n2. For small $\\theta_0$, $y_0 = D\\tan\\theta_0 \\approx D\\sin\\theta_0 = \\frac{(\\mu - 1)tD}{d}$ shifted **toward** the slit covered by the slab ($S_1$).\n3. Since $(\\mu - 1)t$ is a constant offset independent of $y$, every fringe shifts rigidly by $\\Delta y_0$, leaving fringe width $\\beta$ unchanged.',
+        traps: '**Trap 1:** Shifting the pattern away from $S_1$ instead of toward $S_1$ (the upper ray is slowed down, so it needs a shorter geometric path to stay in phase).\n**Trap 2:** Dividing total screen height by $\\beta$ when $d \\sim \\lambda$ instead of enforcing $|\\sin\\theta| \\le 1 \\implies n_{\\max} = \\lfloor d/\\lambda \\rfloor$.',
+        axiom: 'A dielectric slab adds optical path (μ − 1)t, shifting the central fringe toward that slit without changing β.',
+        slips: [],
+        cursedStage: null,
+        curseNote: '',
+        strokes: []
+      },
+      calorimetry_mix: {
+        id: 'preset-calorimetry-mix',
+        track: 'JM',
+        topicTitle: 'Ice–Water–Steam Multi-Phase Calorimetry Mixture',
+        questionText: '100 g of ice at 0 °C is mixed with 100 g of steam at 100 °C in an insulated calorimeter of negligible heat capacity. Find the final equilibrium temperature and the composition of the mixture.',
+        imageDataUrl: null,
+        sourceRef: '9-Pillar Master Rubric Handout (Calorimetry) • NTA JEE Main Model',
+        concept: 'Conservation of thermal energy in an isolated system ($Q_{\\text{lost}} = Q_{\\text{gained}}$) governed by piecewise sensible heating and isothermal latent phase plateaus.',
+        definition: 'Sensible heat $Q = m s \\Delta T$ changes temperature without phase change; latent heat $Q = m L$ changes phase at constant $0^\\circ\\text{C}$ ($L_f = 80\\text{ cal/g}$) or $100^\\circ\\text{C}$ ($L_v = 540\\text{ cal/g}$).',
+        formula: '$$Q_{\\text{melt + warm ice}} = m_{\\text{ice}} L_f + m_{\\text{ice}} s_w (100 - 0) = 100(80) + 100(1)(100) = 18{,}000\\text{ cal}$$\n$$Q_{\\text{max steam condense}} = m_{\\text{steam}} L_v = 100(540) = 54{,}000\\text{ cal}$$',
+        validity: '**Holds iff:** Calorimeter is adiabatic ($Q_{\\text{ambient}} = 0$) and boundary heat budgets are checked at $0^\\circ\\text{C}$ and $100^\\circ\\text{C}$ **before** applying single-phase $T_{\\text{eq}} = \\frac{\\sum m_i s_i T_i}{\\sum m_i s_i}$. **Breaks when:** Blindly using weighted average $T_{\\text{eq}}$ across phase boundaries.',
+        clauses: ['Constant X', 'Inequality (≤)'],
+        solution: '1. Total heat required to melt all $100\\text{ g}$ ice and raise it to $100^\\circ\\text{C}$ water is $18{,}000\\text{ cal}$.\n2. Full condensation of $100\\text{ g}$ steam can release $54{,}000\\text{ cal} > 18{,}000\\text{ cal}$.\n3. Thus only partial steam condenses: $m_{\\text{cond}} = \\frac{18{,}000}{540} = \\frac{100}{3}\\text{ g} \\approx 33.3\\text{ g}$.\n4. **Final State:** $T_{\\text{eq}} = 100^\\circ\\text{C}$ with $\\frac{400}{3}\\text{ g}$ water and $\\frac{200}{3}\\text{ g}$ uncondensed steam.',
+        traps: '**Trap 1:** Substituting directly into $T_{\\text{eq}} = \\frac{m_1 s_1 T_1 + m_2 s_2 T_2}{m_1 s_1 + m_2 s_2}$ and getting an unphysical $T_{\\text{eq}} > 100^\\circ\\text{C}$ or $< 0^\\circ\\text{C}$.\n**Trap 2:** Mixing calories ($s_w = 1\\text{ cal/g}^\\circ\\text{C}$) with Joules ($4186\\text{ J/kg K}$) in the same equation.',
+        axiom: 'Never use weighted-average T_eq across 0 °C or 100 °C—budget maximum latent heat at phase boundaries first.',
+        slips: ['Units Twist'],
+        cursedStage: null,
+        curseNote: '',
+        strokes: []
+      },
+      rolling_wedge: {
+        id: 'preset-rolling-wedge',
+        track: 'JA',
+        topicTitle: 'Pure Rolling on an Accelerating Wedge (Non-Inertial Frame)',
+        questionText: 'A solid cylinder of mass m and radius R rolls without slipping down a wedge of inclination θ which is itself accelerating horizontally to the right with constant acceleration a₀. Find the acceleration of the cylinder relative to the wedge and the work done by static friction.',
+        imageDataUrl: null,
+        sourceRef: 'I.E. Irodov • D.C. Pandey Vol. 2 • JEE Advanced Mechanics',
+        concept: 'In a non-inertial frame accelerating at $\\vec{a}_0$, Newton’s laws hold after adding a uniform pseudo-force $-m\\vec{a}_0$ acting through the center of mass (zero torque about CM).',
+        definition: 'Pure rolling on a moving surface requires **zero relative velocity and zero relative tangential acceleration** at the contact point: $v_{\\text{rel}} = \\omega R$ and $a_{\\text{rel}} = \\alpha R$.',
+        formula: '$$mg\\sin\\theta + ma_0\\cos\\theta - f_s = m a_{\\text{rel}}, \\qquad f_s R = I_{\\text{cm}}\\alpha = \\left(\\frac{1}{2}mR^2\\right)\\frac{a_{\\text{rel}}}{R}$$\n$$a_{\\text{rel}} = \\frac{2}{3}(g\\sin\\theta + a_0\\cos\\theta)$$',
+        validity: '**Holds iff:** $f_s \\le \\mu_s N$ where $N = mg\\cos\\theta - ma_0\\sin\\theta > 0$ (cylinder does not lose contact). **Breaks when:** $a_0 > g\\cot\\theta$ (cylinder lifts off the wedge) or $f_s > \\mu_s N$ (kinetic slipping begins).',
+        clauses: ['Inertial Frame', 'Inequality (≤)', 'Sign Convention'],
+        solution: '1. In the wedge frame, pseudo-force $ma_0$ acts leftward, adding component $ma_0\\cos\\theta$ down the incline and reducing normal reaction to $N = mg\\cos\\theta - ma_0\\sin\\theta$.\n2. Since pseudo-force acts at CM, its torque about CM is zero; only $f_s$ produces angular acceleration $\\alpha = \\frac{2f_s}{mR}$.\n3. Enforcing $a_{\\text{rel}} = \\alpha R$ gives $f_s = \\frac{1}{2}m a_{\\text{rel}}$, yielding $a_{\\text{rel}} = \\frac{2}{3}(g\\sin\\theta + a_0\\cos\\theta)$.',
+        traps: '**Trap 1:** Claiming static friction does zero work in the **ground frame**. On a moving wedge, the instantaneous contact point moves with the wedge ($\\vec{v}_P = \\vec{v}_{\\text{wedge}} \\neq 0$), so $W_{f_s,\\text{ground}} \\neq 0$ (even though $W_{f_s,\\text{wedge}} = 0$).\n**Trap 2:** Forgetting that $ma_0\\sin\\theta$ reduces normal reaction $N$.',
+        axiom: 'Static friction does zero work ONLY in the reference frame where the contact surface is at rest.',
+        slips: [],
+        cursedStage: null,
+        curseNote: '',
+        strokes: []
+      },
+      screw_gauge: {
+        id: 'preset-screw-gauge',
+        track: 'LAB',
+        topicTitle: 'Screw Gauge Least Count, Zero Error & Back-Lash Error',
+        questionText: 'A screw gauge has pitch 0.5 mm and 50 divisions on its circular scale. When the studs touch, the 46th division coincides with the reference line (zero of circular scale is above the line). While measuring a wire, MSR = 2.5 mm and 32nd division coincides. Find the corrected diameter.',
+        imageDataUrl: null,
+        sourceRef: 'NCERT Fingertips Ch-A (Experimental Skills) • 2026-27 JEE Main Syllabus',
+        concept: 'Helical screw translation converts small linear pitch advances into magnified angular circular-scale readings.',
+        definition: '**Least Count (LC)** $= \\frac{\\text{Pitch}}{\\text{Circular Divisions}}$. **Negative Zero Error** occurs when circular zero lies above the reference line upon contact: $e = -(N - n_{\\text{coinc}}) \\times \\text{LC}$.',
+        formula: '$$\\text{LC} = \\frac{0.5\\text{ mm}}{50} = 0.01\\text{ mm}, \\qquad e = -(50 - 46) \\times 0.01 = -0.04\\text{ mm}$$\n$$D_{\\text{corrected}} = (\\text{MSR} + \\text{CSR}\\times\\text{LC}) - e = (2.5 + 0.32) - (-0.04) = 2.86\\text{ mm}$$',
+        validity: '**Holds iff:** Screw is rotated strictly in **one forward direction** using the ratchet to eliminate **back-lash error** (nut play), and diameter is averaged across two perpendicular orientations. **Breaks when:** Reversing rotation direction mid-reading or over-tightening without ratchet.',
+        clauses: ['Zero Error / LC', 'Sign Convention'],
+        solution: '1. Compute $\\text{LC} = 0.5\\text{ mm}/50 = 0.01\\text{ mm}$.\n2. Because circular zero is above the baseline ($46 > 25$), zero error is negative: $e = -(50 - 46)(0.01) = -0.04\\text{ mm}$.\n3. Observed reading $= 2.5\\text{ mm} + 32(0.01\\text{ mm}) = 2.82\\text{ mm}$.\n4. Subtract signed zero error: $2.82 - (-0.04) = 2.86\\text{ mm}$.',
+        traps: '**Trap 1:** Using $+46 \\times 0.01\\text{ mm}$ as positive zero error when the 46th mark is just 4 divisions behind zero.\n**Trap 2:** Adding negative zero error instead of subtracting it ($D_{\\text{true}} = D_{\\text{obs}} - e$).',
+        axiom: 'Always subtract signed zero error (True = Observed − Error) and turn the screw in one direction only.',
+        slips: ['Units Twist'],
+        cursedStage: null,
+        curseNote: '',
+        strokes: []
+      }
+    };
+
+    const STAGES_META = [
+      { key: 'concept',    num: '1', label: 'Concept',            accentVar: 'var(--sys-blue)' },
+      { key: 'definition', num: '2', label: 'Definition & Frame', accentVar: 'var(--sys-indigo)' },
+      { key: 'formula',    num: '3', label: 'Governing Formula',  accentVar: 'var(--sys-teal)' },
+      { key: 'validity',   num: '4', label: 'Validity & Limits',  accentVar: 'var(--sys-orange)' },
+      { key: 'solution',   num: '5', label: 'Worked Solution',    accentVar: 'var(--sys-green)' },
+      { key: 'traps',      num: '6', label: 'Exam Traps & Twin',  accentVar: 'var(--sys-red)' },
+      { key: 'axiom',      num: '7', label: 'Distilled Axiom',    accentVar: 'var(--sys-purple)' }
+    ];
+
+    let store = loadStore();
+    let pendingImageDataUrl = null;
+    let pendingImageBase64 = null;
+    let pendingImageMime = null;
+    let editingStageKey = null;
+    let sketchPadOpen = false;
+    let sketchColor = '#007aff';
+    let projectorMode = false;
+    let isDark = initAppearance();
+
+    function initAppearance() {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      const dark = saved === 'dark';
+      document.documentElement.classList.toggle('dark', dark);
+      const btn = document.getElementById('theme-toggle-btn');
+      if (btn) btn.textContent = dark ? '☀️' : '🌙';
+      return dark;
+    }
+
+    function toggleAppearance() {
+      isDark = !isDark;
+      document.documentElement.classList.toggle('dark', isDark);
+      localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+      const btn = document.getElementById('theme-toggle-btn');
+      if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+      if (sketchPadOpen) drawBoardSketch();
+    }
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) return parsed;
+        }
+      } catch {}
+      const first = JSON.parse(JSON.stringify(PRESET_BREAKDOWNS.hinged_rod));
+      return { activeId: first.id, items: [first] };
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch {
+        showToast('Browser storage full — export your JSON Vault and clear older items.');
+      }
+    }
+
+    function getActiveItem() {
+      let item = store.items.find(x => x.id === store.activeId);
+      if (!item) {
+        item = store.items[0];
+        store.activeId = item.id;
+      }
+      return item;
+    }
+
+    function uid(prefix = 'prism') {
+      return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    /**
+     * =========================================================================
+     * GEMINI API KEY MANAGEMENT
+     * =========================================================================
+     */
+    function getGeminiApiKey() {
+      return (localStorage.getItem(API_KEY_STORAGE) || '').trim();
+    }
+
+    function updateApiKeyIndicator() {
+      const hasKey = Boolean(getGeminiApiKey());
+      const dot = document.getElementById('ai-key-dot');
+      if (dot) {
+        dot.style.background = hasKey ? 'var(--sys-green)' : 'var(--sys-orange)';
+      }
+    }
+
+    function openApiKeyModal() {
+      const inp = document.getElementById('gemini-key-input');
+      inp.value = getGeminiApiKey();
+      const modal = document.getElementById('apikey-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => inp.focus(), 30);
+    }
+
+    function closeApiKeyModal() {
+      const modal = document.getElementById('apikey-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveGeminiApiKey() {
+      const val = document.getElementById('gemini-key-input').value.trim();
+      if (!val) {
+        showToast('Paste a valid Gemini API key first.');
+        return;
+      }
+      localStorage.setItem(API_KEY_STORAGE, val);
+      updateApiKeyIndicator();
+      closeApiKeyModal();
+      showToast('Gemini AI key saved — ready to deconstruct PYQs.');
+    }
+
+    function clearGeminiApiKey() {
+      localStorage.removeItem(API_KEY_STORAGE);
+      document.getElementById('gemini-key-input').value = '';
+      updateApiKeyIndicator();
+      showToast('Gemini AI key removed.');
+    }
+
+    /**
+     * =========================================================================
+     * IMAGE SCREENSHOT COMPRESSION, UPLOAD, PASTE & DROP HANDLERS
+     * =========================================================================
+     */
+    function processImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const MAX_DIM = 1100;
+          let w = img.width;
+          let h = img.height;
+          if (w > MAX_DIM || h > MAX_DIM) {
+            if (w > h) { h = Math.round((h * MAX_DIM) / w); w = MAX_DIM; }
+            else { w = Math.round((w * MAX_DIM) / h); h = MAX_DIM; }
+          }
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          const optimizedUrl = c.toDataURL('image/jpeg', 0.82);
+
+          pendingImageDataUrl = optimizedUrl;
+          pendingImageMime = 'image/jpeg';
+          pendingImageBase64 = optimizedUrl.split(',')[1];
+          document.getElementById('attached-image-preview').src = optimizedUrl;
+          document.getElementById('attached-image-box').classList.remove('hidden');
+          showToast('Problem screenshot attached.');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleImageUpload(e) {
+      if (e.target.files && e.target.files[0]) processImageFile(e.target.files[0]);
+      e.target.value = '';
+    }
+
+    function handleImageDrop(e) {
+      e.preventDefault();
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+        processImageFile(e.dataTransfer.files[0]);
+      }
+    }
+
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData && e.clipboardData.items;
+      if (!items) return;
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type.startsWith('image/')) {
+          const f = items[i].getAsFile();
+          if (f) {
+            e.preventDefault();
+            processImageFile(f);
+            break;
+          }
+        }
+      }
+    });
+
+    function clearAttachedImage() {
+      pendingImageDataUrl = null;
+      pendingImageBase64 = null;
+      pendingImageMime = null;
+      document.getElementById('attached-image-preview').src = '';
+      document.getElementById('attached-image-box').classList.add('hidden');
+    }
+
+    /**
+     * =========================================================================
+     * GEMINI API PYQ DECONSTRUCTOR
+     * =========================================================================
+     */
+    async function fetchWithBackoff(url, payload, maxRetries = 2) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (resp.ok) return await resp.json();
+        const errBody = await resp.text().catch(() => '');
+        if (attempt === maxRetries || (resp.status !== 429 && resp.status < 500)) {
+          throw new Error(`HTTP ${resp.status}: ${errBody.slice(0, 140)}`);
+        }
+        await new Promise(r => setTimeout(r, delay));
+        delay *= 2;
+      }
+    }
+
+    function createOfflineDraftFromInput() {
+      closeApiKeyModal();
+      const rawText = document.getElementById('pyq-input').value.trim();
+      const track = getActiveItem().track || 'JA';
+      const fallback = {
+        id: uid('prism'),
+        track,
+        topicTitle: rawText ? rawText.slice(0, 64) : 'Custom Physics Problem',
+        questionText: rawText || '',
+        imageDataUrl: pendingImageDataUrl || null,
+        sourceRef: `${track} • Manual Draft (Double-click any stage to edit)`,
+        concept: rawText ? `Governing physical principle for: **${escapeHtml(rawText.slice(0, 120))}**` : 'State the first-principles conservation law or field equation.',
+        definition: 'Define coordinate axes, reference point/origin, and positive sign conventions.',
+        formula: 'Write the governing equations here using `$$ ... $$`.',
+        validity: '**Holds iff:** State constant parameters, inertial frame, or small-angle limits.\n**Breaks when:** Check $0 / \\infty$ limits or threshold transitions.',
+        clauses: ['Inertial Frame', 'Sign Convention'],
+        solution: '1. Isolate system & draw FBD/ray diagram.\n2. Apply governing equations.\n3. Verify units & limiting behavior.',
+        traps: '**Trap 1:** Check hidden inequality constraints ($f_s \\le \\mu_s N$).\n**Doppelganger Twin:** Flip one boundary condition and compare.',
+        axiom: 'State the 1-sentence permanent rule distilled from this problem.',
+        slips: [],
+        cursedStage: null,
+        curseNote: '',
+        strokes: []
+      };
+      store.items.unshift(fallback);
+      store.activeId = fallback.id;
+      clearAttachedImage();
+      saveStore();
+      renderAll();
+      showToast('Created 7-stage manual template.');
+    }
+
+    async function runDeconstructor() {
+      const rawText = document.getElementById('pyq-input').value.trim();
+      if (!rawText && !pendingImageBase64) {
+        showToast('Paste a physics question, topic, or screenshot first.');
+        return;
+      }
+
+      const apiKey = getGeminiApiKey();
+      if (!apiKey) {
+        openApiKeyModal();
+        showToast('Add your Gemini API Key to run live AI deconstruction.');
+        return;
+      }
+
+      const activeItem = getActiveItem();
+      const track = activeItem.track || 'JA';
+      const trackLabel = track === 'CBSE' ? 'CBSE Class 11/12 Board (NCERT step-marking)'
+        : track === 'JM' ? 'JEE Main (speed ratios, NTA traps, units)'
+        : track === 'LAB' ? 'Experimental Skills & Lab Instruments (Least Count, Zero Error, Back-lash)'
+        : 'JEE Advanced (first-principles derivations, strict boundary limits, dual-method solving)';
+
+      const btn = document.getElementById('deconstruct-btn');
+      const spinner = document.getElementById('deconstruct-spinner');
+      const label = document.getElementById('deconstruct-btn-label');
+      btn.disabled = true;
+      spinner.classList.remove('hidden');
+      label.textContent = 'Deconstructing…';
+
+      const systemPrompt = `You are a master JEE Physics Faculty following a strict 9-Pillar x 3-Track pedagogical rubric.
+Deconstruct the given physics question, screenshot, or topic for the "${trackLabel}" track.
+Use clean Markdown with KaTeX math ($...$ inline and $$...$$ display equations).
+Be surgically accurate on:
+1. extractedQuestion: Transcribe the exact problem statement (especially if read from an image).
+2. concept: First-principles physical law/mechanism.
+3. definition: Exact physical quantities, axes/reference frames, and sign conventions.
+4. formula: Governing equations (vector/scalar/differential forms appropriate to track).
+5. validity: Explicit "Holds iff:" (derivation stop-signs, idealizations) and "Breaks when:" (extreme 0/infinity limits, threshold failures).
+6. solution: Step-by-step worked solution (include 2 independent methods if JEE Advanced).
+7. traps: Top 2 exam traps/misconceptions + 1 Doppelganger Twin setup where flipping 1 boundary condition changes the physics.
+8. axiom: A crisp 1-sentence permanent takeaway rule.`;
+
+      const userParts = [];
+      if (rawText) {
+        userParts.push({ text: `Target Track: ${trackLabel}\n\nQuestion or Topic to Deconstruct:\n${rawText}` });
+      } else {
+        userParts.push({ text: `Target Track: ${trackLabel}\n\nRead the physics question and diagram in the attached image and produce the complete 7-stage deconstruction.` });
+      }
+      if (pendingImageBase64 && pendingImageMime) {
+        userParts.push({
+          inlineData: {
+            mimeType: pendingImageMime,
+            data: pendingImageBase64
+          }
+        });
+      }
+
+      const payload = {
+        contents: [{ role: 'user', parts: userParts }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema: {
+            type: 'OBJECT',
+            properties: {
+              topicTitle: { type: 'STRING' },
+              extractedQuestion: { type: 'STRING' },
+              sourceRef: { type: 'STRING' },
+              concept: { type: 'STRING' },
+              definition: { type: 'STRING' },
+              formula: { type: 'STRING' },
+              validity: { type: 'STRING' },
+              solution: { type: 'STRING' },
+              traps: { type: 'STRING' },
+              axiom: { type: 'STRING' },
+              suggestedClauses: {
+                type: 'ARRAY',
+                items: { type: 'STRING' }
+              }
+            },
+            required: ['topicTitle', 'extractedQuestion', 'sourceRef', 'concept', 'definition', 'formula', 'validity', 'solution', 'traps', 'axiom']
+          }
+        }
+      };
+
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      try {
+        const result = await fetchWithBackoff(apiUrl, payload);
+        const jsonText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!jsonText) throw new Error('Empty model response');
+        const data = JSON.parse(jsonText);
+
+        const matchedClauses = VALIDITY_CONTRACT_CHIPS.filter(c =>
+          Array.isArray(data.suggestedClauses) && data.suggestedClauses.some(sc => sc.toLowerCase().includes(c.split(' ')[0].toLowerCase()))
+        );
+
+        const newItem = {
+          id: uid('prism'),
+          track,
+          topicTitle: data.topicTitle || rawText.slice(0, 60) || 'Deconstructed Physics Setup',
+          questionText: rawText || data.extractedQuestion || '',
+          imageDataUrl: pendingImageDataUrl || null,
+          sourceRef: data.sourceRef || `${track} • PRISM AI Deconstruction`,
+          concept: data.concept,
+          definition: data.definition,
+          formula: data.formula,
+          validity: data.validity,
+          clauses: matchedClauses,
+          solution: data.solution,
+          traps: data.traps,
+          axiom: data.axiom,
+          slips: [],
+          cursedStage: null,
+          curseNote: '',
+          strokes: []
+        };
+
+        store.items.unshift(newItem);
+        store.activeId = newItem.id;
+        editingStageKey = null;
+        clearAttachedImage();
+        saveStore();
+        renderAll();
+        showToast('Deconstructed across all 7 stages.');
+      } catch (err) {
+        console.error(err);
+        showToast('AI request failed — check your Gemini API Key or connection.');
+      } finally {
+        btn.disabled = false;
+        spinner.classList.add('hidden');
+        label.textContent = 'Deconstruct with AI';
+      }
+    }
+
+    function loadPreset(key) {
+      const preset = PRESET_BREAKDOWNS[key];
+      if (!preset) return;
+      const existing = store.items.find(x => x.id === preset.id);
+      if (existing) {
+        store.activeId = existing.id;
+      } else {
+        const clone = JSON.parse(JSON.stringify(preset));
+        store.items.unshift(clone);
+        store.activeId = clone.id;
+      }
+      editingStageKey = null;
+      saveStore();
+      renderAll();
+    }
+
+    /**
+     * =========================================================================
+     * TRACK SWITCHER, WRONG-ANSWER TRIAGE & CURSE LOOP-BACK
+     * =========================================================================
+     */
+    function setActiveTrack(track) {
+      const item = getActiveItem();
+      item.track = track;
+      saveStore();
+      renderAll();
+    }
+
+    function toggleSurfaceSlip(slip) {
+      const item = getActiveItem();
+      if (!Array.isArray(item.slips)) item.slips = [];
+      if (item.slips.includes(slip)) {
+        item.slips = item.slips.filter(s => s !== slip);
+      } else {
+        item.slips.push(slip);
+      }
+      saveStore();
+      renderTriageUI();
+      renderSpine();
+    }
+
+    function toggleCurseOnStage() {
+      const item = getActiveItem();
+      const chosen = document.getElementById('curse-stage-select').value;
+      if (item.cursedStage === chosen) {
+        item.cursedStage = null;
+        showToast('Concept gap cleared.');
+      } else {
+        item.cursedStage = chosen;
+        showToast(`Concept gap flagged on ${chosen}.`);
+      }
+      saveStore();
+      renderAll();
+    }
+
+    function clearCurseDirect() {
+      const item = getActiveItem();
+      item.cursedStage = null;
+      saveStore();
+      renderAll();
+      showToast('Concept gap cleared.');
+    }
+
+    function updateCurseNote(val) {
+      const item = getActiveItem();
+      item.curseNote = val;
+      saveStore();
+    }
+
+    function jumpToActiveCurse() {
+      const cursedItems = store.items.filter(x => x.cursedStage);
+      if (cursedItems.length === 0) {
+        showToast('Zero open concept gaps across saved breakdowns.');
+        return;
+      }
+      const idx = cursedItems.findIndex(x => x.id === store.activeId);
+      const next = cursedItems[(idx + 1) % cursedItems.length];
+      store.activeId = next.id;
+      saveStore();
+      renderAll();
+      const stageEl = document.getElementById(`stage-card-${next.cursedStage}`);
+      if (stageEl) stageEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function toggleValidityClause(clause) {
+      const item = getActiveItem();
+      if (!Array.isArray(item.clauses)) item.clauses = [];
+      if (item.clauses.includes(clause)) {
+        item.clauses = item.clauses.filter(c => c !== clause);
+      } else {
+        item.clauses.push(clause);
+      }
+      saveStore();
+      renderSpine();
+    }
+
+    /**
+     * =========================================================================
+     * INLINE STAGE EDITING & BOARD SKETCHPAD
+     * =========================================================================
+     */
+    function startEditingStage(key) {
+      if (projectorMode) return;
+      editingStageKey = key;
+      renderSpine();
+      setTimeout(() => {
+        const ta = document.getElementById(`stage-editor-${key}`);
+        if (ta) ta.focus();
+      }, 20);
+    }
+
+    function saveStageEdit(key) {
+      const ta = document.getElementById(`stage-editor-${key}`);
+      if (ta) {
+        const item = getActiveItem();
+        item[key] = ta.value;
+        saveStore();
+      }
+      editingStageKey = null;
+      renderSpine();
+    }
+
+    function toggleSketchPad() {
+      sketchPadOpen = !sketchPadOpen;
+      renderSpine();
+    }
+
+    function clearBoardSketch() {
+      const item = getActiveItem();
+      item.strokes = [];
+      saveStore();
+      drawBoardSketch();
+    }
+
+    function drawBoardSketch(liveStroke = null) {
+      const canvas = document.getElementById('board-sketch-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(0, 0, 0, 0.05)';
+      ctx.lineWidth = 1;
+      for (let x = 20; x < canvas.width; x += 20) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+      }
+      for (let y = 20; y < canvas.height; y += 20) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+      }
+
+      const item = getActiveItem();
+      const strokes = (item.strokes || []).concat(liveStroke ? [liveStroke] : []);
+      strokes.forEach(s => {
+        if (!s.points || s.points.length === 0) return;
+        let strokeCol = s.color || '#007aff';
+        if (strokeCol === '#1d1d1f' && isDark) strokeCol = '#f5f5f7';
+        if (strokeCol === '#f5f5f7' && !isDark) strokeCol = '#1d1d1f';
+        ctx.strokeStyle = strokeCol;
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(s.points[0].x, s.points[0].y);
+        for (let i = 1; i < s.points.length; i++) ctx.lineTo(s.points[i].x, s.points[i].y);
+        ctx.stroke();
+      });
+    }
+
+    let boardSketchActiveStroke = null;
+    let boardSketchDrawing = false;
+
+    function bindBoardSketchEvents() {
+      const canvas = document.getElementById('board-sketch-canvas');
+      if (!canvas || canvas.dataset.bound === '1') return;
+      canvas.dataset.bound = '1';
+
+      function pt(e) {
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: ((cx - rect.left) / rect.width) * canvas.width,
+          y: ((cy - rect.top) / rect.height) * canvas.height
+        };
+      }
+
+      const start = (e) => {
+        boardSketchDrawing = true;
+        boardSketchActiveStroke = { color: sketchColor, points: [pt(e)] };
+      };
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('touchstart', (e) => { e.preventDefault(); start(e); }, { passive: false });
+      canvas.addEventListener('touchmove', (e) => {
+        if (!boardSketchDrawing || !boardSketchActiveStroke) return;
+        e.preventDefault();
+        boardSketchActiveStroke.points.push(pt(e));
+        drawBoardSketch(boardSketchActiveStroke);
+      }, { passive: false });
+      canvas.addEventListener('touchend', finishBoardStroke);
+    }
+
+    function finishBoardStroke() {
+      if (!boardSketchDrawing || !boardSketchActiveStroke) return;
+      boardSketchDrawing = false;
+      const item = getActiveItem();
+      if (!Array.isArray(item.strokes)) item.strokes = [];
+      item.strokes.push(boardSketchActiveStroke);
+      saveStore();
+      boardSketchActiveStroke = null;
+      drawBoardSketch();
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      if (!boardSketchDrawing || !boardSketchActiveStroke) return;
+      const canvas = document.getElementById('board-sketch-canvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      boardSketchActiveStroke.points.push({
+        x: ((e.clientX - rect.left) / rect.width) * canvas.width,
+        y: ((e.clientY - rect.top) / rect.height) * canvas.height
+      });
+      drawBoardSketch(boardSketchActiveStroke);
+    });
+
+    window.addEventListener('mouseup', finishBoardStroke);
+
+    /**
+     * =========================================================================
+     * RENDERING UI
+     * =========================================================================
+     */
+    function renderAll() {
+      const item = getActiveItem();
+      updateApiKeyIndicator();
+
+      document.querySelectorAll('[data-track]').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.track === (item.track || 'JA'));
+      });
+
+      const cursedCount = store.items.filter(x => x.cursedStage).length;
+      document.getElementById('curses-count').textContent = String(cursedCount);
+      const cBtn = document.getElementById('curses-pill-btn');
+      if (cursedCount > 0) {
+        cBtn.style.background = 'rgba(215, 0, 21, 0.1)';
+        cBtn.style.borderColor = 'rgba(215, 0, 21, 0.25)';
+        cBtn.style.color = 'var(--sys-red)';
+      } else {
+        cBtn.style.background = 'var(--bg-subtle)';
+        cBtn.style.borderColor = 'var(--border-hairline)';
+        cBtn.style.color = 'var(--text-secondary)';
+      }
+
+      document.getElementById('saved-count').textContent = String(store.items.length);
+
+      renderTriageUI();
+      renderSpine();
+      renderHistoryDrawer();
+    }
+
+    function renderTriageUI() {
+      const item = getActiveItem();
+      const row = document.getElementById('surface-slips-row');
+      row.innerHTML = SURFACE_SLIP_OPTIONS.map(slip => {
+        const active = Array.isArray(item.slips) && item.slips.includes(slip);
+        return `
+          <button
+            onclick="toggleSurfaceSlip('${escapeAttr(slip)}')"
+            style="${active ? 'background: rgba(255, 149, 0, 0.16); border-color: var(--sys-orange); color: var(--sys-orange);' : 'background: var(--bg-subtle); border-color: var(--border-hairline); color: var(--text-secondary);'}"
+            class="px-2.5 py-1 rounded-lg text-[12.5px] font-medium border transition-colors"
+          >${escapeHtml(slip)}</button>
+        `;
+      }).join('');
+
+      const sel = document.getElementById('curse-stage-select');
+      if (item.cursedStage) sel.value = item.cursedStage;
+      document.getElementById('curse-note-input').value = item.curseNote || '';
+      const toggleBtn = document.getElementById('toggle-curse-btn');
+      toggleBtn.textContent = item.cursedStage ? 'Clear Gap ✓' : 'Flag Gap';
+      toggleBtn.style.background = item.cursedStage ? 'var(--sys-green)' : 'var(--sys-red)';
+    }
+
+    function renderSpine() {
+      const item = getActiveItem();
+      const container = document.getElementById('spine-container');
+
+      const headerCard = `
+        <div class="apple-card p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="hig-footnote">${escapeHtml(item.sourceRef || 'PRISM Physics Deconstruction')}</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${(item.slips || []).map(s => `
+                <span class="px-2.5 py-0.5 rounded-full text-[12px] font-medium" style="background: rgba(255, 149, 0, 0.14); color: var(--sys-orange);">
+                  ${escapeHtml(s)}
+                </span>
+              `).join('')}
+              ${item.cursedStage ? `
+                <button onclick="clearCurseDirect()" class="px-2.5 py-0.5 rounded-full text-[12px] font-semibold transition-opacity hover:opacity-80" style="background: rgba(215, 0, 21, 0.12); color: var(--sys-red);">
+                  Gap on ${escapeHtml(item.cursedStage)} • Clear ✓
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <h1 class="hig-hero-title katex-target">${escapeHtml(item.topicTitle)}</h1>
+
+          ${item.imageDataUrl ? `
+            <div class="mt-4 rounded-xl overflow-hidden border" style="border-color: var(--border-hairline); background: var(--bg-subtle);">
+              <img src="${escapeAttr(item.imageDataUrl)}" alt="Stored PYQ Diagram" class="w-full max-h-56 object-contain" />
+            </div>
+          ` : ''}
+
+          ${item.questionText ? `
+            <div class="apple-inset mt-4 p-4 hig-subhead katex-target">
+              <span class="font-semibold mr-1.5" style="color: var(--text-primary);">Problem:</span>${formatBodyHtml(item.questionText)}
+            </div>
+          ` : ''}
+
+          ${item.cursedStage && item.curseNote ? `
+            <div class="mt-3.5 px-4 py-3 rounded-xl text-[13.5px] leading-relaxed" style="background: rgba(215, 0, 21, 0.08); color: var(--sys-red);">
+              <strong>Active Concept Gap:</strong> ${escapeHtml(item.curseNote)}
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      const stageCards = STAGES_META.map(st => {
+        const isCursed = item.cursedStage === st.key;
+        const isEditing = editingStageKey === st.key;
+        const content = item[st.key] || '';
+
+        return `
+          <div id="stage-card-${st.key}" class="apple-card ${isCursed ? 'stage-cursed' : ''} p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-3 mb-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background: ${st.accentVar};"></span>
+                <span class="hig-stage-label" style="color: var(--text-secondary);">${st.num}. ${st.label}</span>
+                ${isCursed ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background: rgba(215, 0, 21, 0.12); color: var(--sys-red);">Loop Back</span>` : ''}
+              </div>
+              <div class="flex items-center gap-3 edit-trigger-btn">
+                ${st.key === 'solution' ? `
+                  <button onclick="toggleSketchPad()" class="text-[12.5px] font-medium hover:underline" style="color: var(--sys-blue);">
+                    ${sketchPadOpen ? 'Hide Sketch' : 'Board Sketch'}
+                  </button>
+                ` : ''}
+                ${isEditing
+                  ? `<button onclick="saveStageEdit('${st.key}')" class="text-[12.5px] font-semibold hover:underline" style="color: var(--sys-green);">Done</button>`
+                  : `<button onclick="startEditingStage('${st.key}')" class="text-[12.5px] font-medium hover:opacity-80" style="color: var(--text-tertiary);">Edit</button>`
+                }
+              </div>
+            </div>
+
+            ${isEditing ? `
+              <textarea
+                id="stage-editor-${st.key}"
+                rows="4"
+                onkeydown="if(event.key==='Enter' && (event.metaKey || event.ctrlKey)){ saveStageEdit('${st.key}'); }"
+                class="apple-field w-full p-3.5 text-[14.5px] leading-[1.55] resize-y"
+              >${escapeHtml(content)}</textarea>
+            ` : `
+              <div ondblclick="startEditingStage('${st.key}')" class="hig-body katex-target cursor-text">
+                ${formatBodyHtml(content)}
+              </div>
+            `}
+
+            ${st.key === 'validity' && !projectorMode ? `
+              <div class="mt-4 pt-3.5 border-t flex flex-wrap gap-1.5" style="border-color: var(--border-hairline);">
+                ${VALIDITY_CONTRACT_CHIPS.map(cl => {
+                  const on = Array.isArray(item.clauses) && item.clauses.includes(cl);
+                  return `
+                    <button
+                      onclick="toggleValidityClause('${escapeAttr(cl)}')"
+                      style="${on ? 'background: rgba(255, 149, 0, 0.16); border-color: var(--sys-orange); color: var(--sys-orange);' : 'background: var(--bg-subtle); border-color: transparent; color: var(--text-tertiary);'}"
+                      class="px-2.5 py-1 rounded-full text-[12px] font-medium border transition-colors"
+                    >${escapeHtml(cl)}</button>
+                  `;
+                }).join('')}
+              </div>
+            ` : ''}
+
+            ${st.key === 'solution' && sketchPadOpen ? `
+              <div class="mt-4 pt-4 border-t" style="border-color: var(--border-hairline);">
+                <div class="flex items-center justify-between mb-2.5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="hig-footnote">FBD / Ray Diagram</span>
+                    ${['#007aff', '#ff9500', '#34c759', '#1d1d1f'].map(c => `
+                      <button
+                        onclick="sketchColor='${c}'; renderSpine();"
+                        style="background:${c}"
+                        class="w-3.5 h-3.5 rounded-full transition-transform ${sketchColor === c ? 'scale-125 ring-2 ring-offset-1 ring-blue-400' : 'opacity-65'}"
+                      ></button>
+                    `).join('')}
+                  </div>
+                  <button onclick="clearBoardSketch()" class="text-[12px] font-medium hover:underline" style="color: var(--sys-red);">Clear</button>
+                </div>
+                <canvas id="board-sketch-canvas" width="600" height="200" class="w-full h-[200px] rounded-xl cursor-crosshair block border" style="background: var(--bg-subtle); border-color: var(--border-hairline);"></canvas>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = headerCard + stageCards;
+      renderKaTeXSafe(container);
+
+      if (sketchPadOpen) {
+        drawBoardSketch();
+        bindBoardSketchEvents();
+      }
+    }
+
+    function renderHistoryDrawer() {
+      const list = document.getElementById('history-list');
+      const rawBytes = (localStorage.getItem(STORAGE_KEY) || '').length;
+      const kbUsed = Math.max(1, Math.round(rawBytes / 1024));
+      const usageEl = document.getElementById('storage-usage-label');
+      if (usageEl) usageEl.textContent = `${store.items.length} item(s) • ${kbUsed} KB in browser`;
+
+      list.innerHTML = store.items.map(it => {
+        const active = it.id === store.activeId;
+        return `
+          <div
+            onclick="selectSavedItem('${it.id}')"
+            style="${active ? 'background: rgba(0, 122, 255, 0.1); border-color: rgba(0, 122, 255, 0.35);' : 'background: var(--bg-card); border-color: var(--border-card);'}"
+            class="p-3.5 rounded-xl border cursor-pointer transition-all"
+          >
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[11.5px] font-semibold" style="color: var(--sys-blue);">${escapeHtml(it.track || 'JA')}</span>
+              <div class="flex items-center gap-2">
+                ${it.imageDataUrl ? `<span class="text-[11px]" style="color: var(--text-tertiary);">📷</span>` : ''}
+                ${it.cursedStage ? `<span class="text-[11.5px] font-medium" style="color: var(--sys-red);">Open Gap</span>` : ''}
+                ${store.items.length > 1 ? `<button onclick="event.stopPropagation(); deleteSavedItem('${it.id}')" class="text-sm opacity-50 hover:opacity-100">×</button>` : ''}
+              </div>
+            </div>
+            <div class="text-[13.5px] font-semibold leading-snug line-clamp-2">${escapeHtml(it.topicTitle)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectSavedItem(id) {
+      store.activeId = id;
+      editingStageKey = null;
+      saveStore();
+      renderAll();
+    }
+
+    function deleteSavedItem(id) {
+      if (store.items.length <= 1) return;
+      store.items = store.items.filter(x => x.id !== id);
+      if (store.activeId === id) store.activeId = store.items[0].id;
+      saveStore();
+      renderAll();
+    }
+
+    function toggleHistoryDrawer() {
+      document.getElementById('history-drawer').classList.toggle('translate-x-full');
+    }
+
+    function toggleProjectorMode(force = null) {
+      projectorMode = force !== null ? force : !projectorMode;
+      document.body.classList.toggle('projector-mode', projectorMode);
+      const pill = document.getElementById('projector-exit-pill');
+      pill.classList.toggle('hidden', !projectorMode);
+      pill.classList.toggle('flex', projectorMode);
+      if (projectorMode) {
+        document.getElementById('history-drawer').classList.add('translate-x-full');
+        showToast('Projector View — Press P or Esc to exit');
+      }
+      renderSpine();
+    }
+
+    /**
+     * =========================================================================
+     * VAULT EXPORT / IMPORT & A4 STUDENT HANDOUT
+     * =========================================================================
+     */
+    function exportVaultJSON() {
+      const dateTag = new Date().toISOString().slice(0, 10);
+      const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `prism-jee-physics-vault-${dateTag}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported complete PRISM Vault (.json)');
+    }
+
+    function importVaultJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || !Array.isArray(parsed.items) || parsed.items.length === 0) throw new Error();
+          const existingIds = new Set(store.items.map(x => x.id));
+          let added = 0;
+          parsed.items.forEach(item => {
+            if (!existingIds.has(item.id)) {
+              store.items.push(item);
+              added++;
+            }
+          });
+          store.activeId = parsed.items[0].id;
+          saveStore();
+          renderAll();
+          showToast(`Imported ${added} new breakdown(s) into Library.`);
+        } catch {
+          showToast('Invalid PRISM Vault JSON file.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function exportA4Handout() {
+      const item = getActiveItem();
+      const win = window.open('', '_blank');
+      if (!win) {
+        showToast('Allow pop-ups to open the A4 Handout.');
+        return;
+      }
+
+      let sketchImgHtml = '';
+      if (item.strokes && item.strokes.length > 0) {
+        const c = document.createElement('canvas');
+        c.width = 600;
+        c.height = 200;
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(0, 0, 600, 200);
+        item.strokes.forEach(s => {
+          if (!s.points || !s.points.length) return;
+          ctx.strokeStyle = s.color === '#f5f5f7' ? '#1d1d1f' : (s.color || '#007aff');
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(s.points[0].x, s.points[0].y);
+          for (let i = 1; i < s.points.length; i++) ctx.lineTo(s.points[i].x, s.points[i].y);
+          ctx.stroke();
+        });
+        sketchImgHtml = `<div class="box"><h3>Board Diagram / FBD</h3><img src="${c.toDataURL('image/png')}" style="max-width:100%;border:1px solid #d2d2d7;border-radius:8px;" /></div>`;
+      }
+
+      const pyqImgHtml = item.imageDataUrl
+        ? `<div style="margin-top:8px;"><img src="${escapeAttr(item.imageDataUrl)}" style="max-width:100%;max-height:180px;border-radius:6px;border:1px solid #e5e5ea;" /></div>`
+        : '';
+
+      const html = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>${escapeHtml(item.topicTitle)} — PRISM Physics Handout</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"><\/script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"><\/script>
+  <style>
+    @page { size: A4 portrait; margin: 14mm; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; color: #1d1d1f; line-height: 1.55; font-size: 13px; max-width: 760px; margin: 0 auto; padding: 20px; }
+    .top { border-bottom: 1.5px solid #1d1d1f; padding-bottom: 10px; margin-bottom: 16px; }
+    h1 { font-size: 20px; letter-spacing: -0.02em; margin: 4px 0 0; }
+    .box { border: 1px solid #d2d2d7; border-radius: 10px; padding: 11px 14px; margin-bottom: 10px; break-inside: avoid; }
+    .box.validity { background: #fffbf2; border-color: #f5d08a; }
+    .box.traps { background: #fff5f5; border-color: #f5b7bd; }
+    .box.axiom { background: #faf5ff; border-color: #d8b4fe; }
+    h3 { font-size: 11px; font-weight: 600; color: #6e6e73; margin: 0 0 5px; }
+    .print-bar { background: #f5f5f7; padding: 10px 14px; border-radius: 10px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+    @media print { .print-bar { display: none; } body { padding: 0; } }
+  </style>
+</head>
+<body>
+  <div class="print-bar">
+    <span><strong>PRISM Physics Revision Handout</strong> (${escapeHtml(item.track || 'JA')})</span>
+    <button onclick="window.print()" style="background:#007aff;color:#fff;border:none;padding:7px 14px;border-radius:8px;font-weight:600;cursor:pointer;">Print / Save PDF</button>
+  </div>
+  <div class="top">
+    <div style="font-size:11px;color:#6e6e73;">${escapeHtml(item.sourceRef || '')}</div>
+    <h1>${escapeHtml(item.topicTitle)}</h1>
+  </div>
+  ${(item.questionText || item.imageDataUrl) ? `<div class="box"><h3>Problem Statement</h3><div>${formatBodyHtml(item.questionText || '')}</div>${pyqImgHtml}</div>` : ''}
+  ${STAGES_META.map(st => `
+    <div class="box ${st.key}">
+      <h3>${st.num}. ${st.label}</h3>
+      <div>${formatBodyHtml(item[st.key] || '')}</div>
+    </div>
+  `).join('')}
+  ${sketchImgHtml}
+  <script>
+    window.addEventListener('load', function() {
+      if (typeof renderMathInElement === 'function') {
+        renderMathInElement(document.body, {
+          delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
+          throwOnError: false
+        });
+      }
+    });
+  <\/script>
+</body>
+</html>`;
+      win.document.open();
+      win.document.write(html);
+      win.document.close();
+    }
+
+    function exportMarkdown() {
+      const item = getActiveItem();
+      const md = [
+        `# ${item.topicTitle}`,
+        `*${item.sourceRef || ''}*`,
+        '',
+        item.questionText ? `> **Problem:** ${item.questionText}` : '',
+        '',
+        ...STAGES_META.flatMap(st => [`## ${st.num}. ${st.label}`, item[st.key] || '', ''])
+      ].join('\n');
+
+      const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${item.topicTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.md`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    /**
+     * =========================================================================
+     * HELPERS & KEYBOARD SHORTCUTS
+     * =========================================================================
+     */
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (projectorMode) toggleProjectorMode(false);
+        closeApiKeyModal();
+      }
+      if (e.target.closest('input, textarea, select')) return;
+      if (e.key === 'p' || e.key === 'P') {
+        e.preventDefault();
+        toggleProjectorMode();
+      }
+    });
+
+    function formatBodyHtml(raw) {
+      let safe = escapeHtml(raw);
+      safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold">$1</strong>');
+      return safe.replace(/\n/g, '<br>');
+    }
+
+    function renderKaTeXSafe(container) {
+      if (typeof renderMathInElement === 'function' && container) {
+        try {
+          renderMathInElement(container, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false },
+              { left: '\\(', right: '\\)', display: false },
+              { left: '\\[', right: '\\]', display: true }
+            ],
+            throwOnError: false
+          });
+        } catch {}
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) { return escapeHtml(str); }
+
+    function showToast(msg) {
+      const stack = document.getElementById('toast-stack');
+      const el = document.createElement('div');
+      el.className = 'rounded-full apple-navbar border px-4 py-1.5 text-[13px] font-medium shadow-lg transition-all duration-200 opacity-0 translate-y-1';
+      el.style.borderColor = 'var(--border-hairline)';
+      el.textContent = msg;
+      stack.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-1'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-1');
+        setTimeout(() => el.remove(), 220);
+      }, 2600);
+    }
+
+    window.addEventListener('load', renderAll);
+  </script>
+</body>
+</html>
